@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#FAF6EF"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#9E6B43" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Botanical arched branch matching Image 4 & Image 5 -->
+  <path d="M24 72C33 93 66 99 95 79" stroke="#7A7065" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M97 73C99 67 99 61 98 56" stroke="#B89352" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M35 84C35 76 41 70 49 69C46 77 41 82 35 84Z" fill="#5D7452" fill-opacity="0.85"/>
+  <path d="M51 87C55 78 63 74 71 75C66 83 58 87 51 87Z" fill="#B89352" fill-opacity="0.88"/>
+  <path d="M68 85C73 79 80 77 86 79C81 84 74 86 68 85Z" fill="#8C5A34" fill-opacity="0.82"/>
+  <text x="60" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#7A7065">THE</text>
+  <text x="60" y="56" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="22" letter-spacing="2.5" fill="#231C16">HEIAN</text>
+  <text x="60" y="68" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="3.5" fill="#9E6B43">CAFÉ</text>
+</svg>
