@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="ottGlow" cx="65%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#07080d"/>
+  <rect width="800" height="450" fill="url(#ottGlow)"/>
+  <!-- Campus / city architecture silhouettes -->
+  <rect x="40" y="95" width="190" height="235" rx="6" fill="#111420" stroke="#334155"/>
+  <rect x="255" y="130" width="260" height="200" rx="6" fill="#131726" stroke="#334155"/>
+  <rect x="540" y="80" width="215" height="250" rx="6" fill="#111420" stroke="#334155"/>
+  <!-- Warm classroom / street windows -->
+  <g fill="#f59e0b" opacity="0.28">
+    <rect x="65" y="125" width="42" height="55" rx="3"/>
+    <rect x="125" y="125" width="42" height="55" rx="3"/>
+    <rect x="285" y="160" width="52" height="44" rx="3"/>
+    <rect x="358" y="160" width="52" height="44" rx="3"/>
+    <rect x="430" y="160" width="52" height="44" rx="3"/>
+  </g>
+  <!-- Dolly track -->
+  <path d="M70 390 L730 390" stroke="#94a3b8" stroke-width="5"/>
+  <path d="M90 374 L710 374" stroke="#64748b" stroke-width="3"/>
+  <!-- Camera on dolly + boom pole -->
+  <g transform="translate(290, 225)">
+    <rect x="30" y="125" width="110" height="20" rx="4" fill="#1e293b" stroke="#d4a24c"/>
+    <circle cx="48" cy="148" r="9" fill="#d4a24c"/>
+    <circle cx="122" cy="148" r="9" fill="#d4a24c"/>
+    <path d="M85 125 L85 52" stroke="#cbd5e1" stroke-width="7"/>
+    <rect x="48" y="18" width="76" height="42" rx="6" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+    <rect x="124" y="25" width="26" height="26" rx="3" fill="#f472b6" opacity="0.75"/>
+    <!-- Boom pole overhead -->
+    <path d="M180 120 L230 -40 L370 -85" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+    <rect x="368" y="-95" width="32" height="14" rx="7" fill="#94a3b8"/>
+  </g>
+  <rect x="28" y="24" width="242" height="32" rx="16" fill="#07080b" fill-opacity="0.78" stroke="#ec4899"/>
+  <text x="44" y="45" fill="#f9a8d4" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.4">OTT SERIES · MULTI-CAM UNIT</text>
+</svg>

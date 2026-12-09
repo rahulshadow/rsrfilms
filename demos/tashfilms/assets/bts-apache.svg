@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="smokeGlow" cx="55%" cy="58%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#1e293b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#06080d"/>
+    </radialGradient>
+    <linearGradient id="trackRoad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#05070b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#06080d"/>
+  <rect width="800" height="450" fill="url(#smokeGlow)"/>
+  <!-- Track horizon & floodlights -->
+  <path d="M0 320 L800 285 L800 450 L0 450 Z" fill="url(#trackRoad)"/>
+  <circle cx="150" cy="95" r="44" fill="#60a5fa" opacity="0.22"/>
+  <circle cx="150" cy="95" r="12" fill="#e0f2fe" opacity="0.85"/>
+  <circle cx="650" cy="85" r="52" fill="#ef4444" opacity="0.2"/>
+  <circle cx="650" cy="85" r="11" fill="#fecaca" opacity="0.8"/>
+  <!-- Tire smoke clouds -->
+  <ellipse cx="320" cy="330" rx="170" ry="52" fill="#cbd5e1" opacity="0.16"/>
+  <ellipse cx="470" cy="315" rx="145" ry="44" fill="#93c5fd" opacity="0.18"/>
+  <ellipse cx="240" cy="340" rx="115" ry="34" fill="#e2e8f0" opacity="0.14"/>
+  <!-- Stylized leaning sportbike silhouette -->
+  <g transform="translate(310, 175) rotate(-14)">
+    <circle cx="48" cy="128" r="40" stroke="#e2e8f0" stroke-width="10" fill="#090b10"/>
+    <circle cx="48" cy="128" r="22" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="205" cy="118" r="40" stroke="#e2e8f0" stroke-width="10" fill="#090b10"/>
+    <circle cx="205" cy="118" r="22" stroke="#ef4444" stroke-width="2.5"/>
+    <path d="M55 120 L115 62 L175 68 L205 112 L145 118 L92 122 Z" fill="#dc2626"/>
+    <path d="M115 62 L152 38 L188 55 L172 72 Z" fill="#f8fafc"/>
+    <circle cx="212" cy="84" r="7" fill="#fef08a"/>
+  </g>
+  <!-- Low-angle tracking camera rig on left -->
+  <g transform="translate(70, 265)">
+    <rect x="0" y="55" width="95" height="12" rx="4" fill="#1e293b" stroke="#d4a24c"/>
+    <circle cx="18" cy="72" r="10" fill="#d4a24c"/>
+    <circle cx="78" cy="72" r="10" fill="#d4a24c"/>
+    <path d="M45 55 L65 18 L112 18" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+    <rect x="102" y="4" width="38" height="26" rx="4" fill="#0f172a" stroke="#d4a24c" stroke-width="2"/>
+    <rect x="140" y="9" width="16" height="16" rx="2" fill="#38bdf8" opacity="0.8"/>
+  </g>
+  <!-- Badge -->
+  <rect x="28" y="24" width="198" height="32" rx="16" fill="#07080b" fill-opacity="0.78" stroke="#3b82f6"/>
+  <text x="44" y="45" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.5">TVS APACHE · STUNT UNIT</text>
+</svg>

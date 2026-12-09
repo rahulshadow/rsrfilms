@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="trussLight" cx="50%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#1e293b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#05060a"/>
+  <rect width="800" height="450" fill="url(#trussLight)"/>
+  <!-- Overhead Aluminum Lighting Truss Grid -->
+  <rect x="85" y="48" width="630" height="18" stroke="#94a3b8" stroke-width="2.5" fill="#0f172a"/>
+  <path d="M105 48 L125 66 L145 48 L165 66 L185 48 L205 66 L225 48 L245 66 L265 48 L285 66 L305 48 L325 66 L345 48 L365 66 L385 48 L405 66 L425 48 L445 66 L465 48 L485 66 L505 48 L525 66 L545 48 L565 66 L585 48 L605 66 L625 48 L645 66 L665 48 L685 66" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Softbox banks & volumetric beams -->
+  <polygon points="180,75 260,75 330,370 110,370" fill="#f59e0b" opacity="0.1"/>
+  <polygon points="360,75 440,75 510,370 290,370" fill="#fef3c7" opacity="0.14"/>
+  <polygon points="540,75 620,75 690,370 470,370" fill="#38bdf8" opacity="0.1"/>
+  <rect x="172" y="68" width="94" height="22" rx="4" fill="#fde68a"/>
+  <rect x="352" y="68" width="96" height="22" rx="4" fill="#fef3c7"/>
+  <rect x="532" y="68" width="94" height="22" rx="4" fill="#bae6fd"/>
+  <!-- Sleek dark SUV silhouette on glossy studio floor -->
+  <ellipse cx="400" cy="368" rx="230" ry="22" fill="#f59e0b" opacity="0.14"/>
+  <path d="M210 330 L242 268 L345 248 L475 248 L568 282 L605 330 Z" fill="#0f172a" stroke="#d4a24c" stroke-width="2.5"/>
+  <circle cx="285" cy="336" r="32" fill="#07080b" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="525" cy="336" r="32" fill="#07080b" stroke="#94a3b8" stroke-width="5"/>
+  <rect x="28" y="24" width="236" height="32" rx="16" fill="#07080b" fill-opacity="0.78" stroke="#f59e0b"/>
+  <text x="44" y="45" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.4">STUDIO SOUNDSTAGE · TRUSS</text>
+</svg>
