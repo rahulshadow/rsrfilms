@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — RSR FILMS | 81+ Works, Stills &amp; Reels</title>
+  <meta name="description" content="Explore all 81 Film, TVC, OTT, Music Video, Shoot & Edit, Adv. Neha Prajapati Edit, and DIT credits by RSR FILMS alongside 65 photography stills and 36 behind-the-scenes frames." />
+  <link rel="icon" type="image/png" href="assets/rsr-logo-gold.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=54" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="text-align:center;">
+        <span class="breadcrumb">SELECTED WORK</span>
+        <h1>Films, Commercials, OTT &amp; Music Videos</h1>
+        <p class="lead" style="margin:0 auto;">
+          Explore all 81 works, Instagram Commercial Reels, Photography Stills, and Behind The Scenes frames.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="portfolio-controls">
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by role">
+            <button class="filter-btn active" data-filter="all">All Works <span class="count" id="countAll">82</span></button>
+            <button class="filter-btn" data-filter="line-producer">Line Producer <span class="count">6</span></button>
+            <button class="filter-btn" data-filter="shoot-edit">Shoot &amp; Edit <span class="count">19</span></button>
+            <button class="filter-btn" data-filter="editor">Editor <span class="count">3</span></button>
+            <button class="filter-btn" data-filter="dit">DIT <span class="count">54</span></button>
+            <button class="filter-btn" data-filter="photography">Photography <span class="count">65</span></button>
+          </div>
+          <input type="search" id="workSearch" class="search-input" placeholder="Search brand, title, or artist..." aria-label="Search portfolio" />
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+
+        <div class="reels-panel reveal">
+          <div class="reels-head">
+            <span class="eyebrow">TVC REELS &amp; HIGHLIGHTS</span>
+            <h3>Instagram Commercial Reels</h3>
+          </div>
+          <div class="reels-links" id="reelsLinks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">PHOTOGRAPHY STILLS</span>
+            <h2>Editorial &amp; Portrait Stills (65)</h2>
+          </div>
+          <p class="section-note">Click any frame to open full-resolution lightbox preview.</p>
+        </div>
+        <div class="collage-grid" id="stillsCollage"></div>
+        <div class="photo-grid" id="stillsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="bts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">BEHIND THE SCENES</span>
+            <h2>On-Set &amp; Post-Production BTS (45)</h2>
+          </div>
+        </div>
+        <div class="photo-grid" id="btsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="data.js?v=54"></script>
+  <script src="components.js?v=54"></script>
+  <script src="app.js?v=54"></script>
+</body>
+</html>

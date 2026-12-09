@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSR DIT Assist — Native macOS DIT Software Built by RSR FILMS</title>
+  <meta name="description" content="RSR DIT Assist is a native macOS workstation application built by Rahul Singh Rathore (RSR FILMS) featuring XXHash64/SHA-256 checksum offload, MHL verification, Apple Silicon hardware proxy transcoding, Log-to-Rec.709 LUTs, burn-in overlays, and wrap reports." />
+  <link rel="icon" type="image/png" href="assets/rsr-dit-assist-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=54" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="software-hero-head reveal">
+          <img src="assets/rsr-dit-assist-logo.png" alt="RSR DIT Assist macOS App Icon" class="software-app-icon-lg" />
+          <div>
+            <span class="breadcrumb" style="margin-bottom:8px;">PROPRIETARY MACOS SOFTWARE // BUILT BY RSR FILMS</span>
+            <h1>RSR DIT Assist for macOS</h1>
+            <p class="lead">
+              A cinema-grade macOS DIT workstation built in-house by <strong>Rahul Singh Rathore</strong> using a native <strong>Rust core</strong>, <strong>Apple Silicon Swift Media Engine</strong>, and <strong>Metal GPU</strong> pipeline—engineered for zero-loss set offloads, verified MHL reporting, and hardware-accelerated dailies.
+            </p>
+            <div class="camera-badges">
+              <span>macOS (.dmg / Apple Silicon)</span>
+              <span>Rust + Swift Engine</span>
+              <span>XXHash64 • MD5 • SHA-256 • MHL</span>
+              <span>ProRes • Avid MXF • H.264 / HEVC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dit-software" data-section-id="dit-software">
+      <div class="container">
+        <div class="software-banner reveal" id="ditAssistMount"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-lg">COMPLETE ARCHITECTURE</span>
+          <h2>Everything Engineered Inside the macOS App</h2>
+          <p class="section-note">Built directly from real commercial, TVC, and OTT camera-cart bottlenecks—tested across Škoda, Volkswagen, Toyota, and JioCinema pipelines.</p>
+        </div>
+
+        <div class="software-specs-grid reveal">
+          <article class="feature-card">
+            <span class="work-role">01 // CHECKSUM &amp; MHL ENGINE</span>
+            <h3>Dual-Hash Verified Offload</h3>
+            <p class="muted">
+              Multi-destination simultaneous copy engine with ultra-fast <strong>XXHash64</strong> read-back verification and optional dual forensic hashing (<strong>MD5</strong> &amp; <strong>SHA-256</strong>). Generates compliant <strong>.mhl manifests</strong>, enforces pre-flight destination disk space guards, queues multiple camera cards cleanly, and safely auto-ejects drives on completion.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="work-role">02 // APPLE SILICON MEDIA ENGINE</span>
+            <h3>Hardware Proxy &amp; Burn-In Studio</h3>
+            <p class="muted">
+              Accelerates <strong>Apple ProRes</strong>, <strong>Avid MXF</strong>, and <strong>H.264 / HEVC MP4</strong> transcoding with Metal GPU acceleration—preserving exact source filenames and multi-track audio channels for seamless offline/online NLE relinking alongside live X/Y % multi-corner timecode, clip, and lens burn-in overlays.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="work-role">03 // CAMERA COLOR TRANSFORMS</span>
+            <h3>Built-In Log → Rec.709 Base LUTs</h3>
+            <p class="muted">
+              One-click color science presets covering <strong>ARRI Alexa Super 35 (LogC3)</strong>, <strong>ARRI Alexa 35 (LogC4)</strong>, <strong>Sony S-Log3</strong>, <strong>RED Log3G10 (IPP2)</strong>, <strong>Canon C-Log2 / C-Log3</strong>, <strong>DJI D-Log</strong>, <strong>Blackmagic Film</strong>, and <strong>Apple Log</strong>—plus custom studio <strong>.cube LUT</strong> loading.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="work-role">04 // PROJECT ARCHITECT &amp; REPORTS</span>
+            <h3>Structured Dailies &amp; Wrap Sign-Off</h3>
+            <p class="muted">
+              Automatically scaffolds production shoot-day folder hierarchies (<code>01_Raw_Footage</code>, <code>02_Transcode_Footage</code>, <code>03_Sound</code>, <code>04_BTS</code>), stamps crew &amp; camera roll metadata, and compiles consolidated <strong>HTML &amp; MHL Client Wrap Reports</strong> at wrap.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="work-role">05 // STORAGE &amp; SECURITY GUARD</span>
+            <h3>Mount Health &amp; Frame Integrity</h3>
+            <p class="muted">
+              Real-time drive mount inspection, thermal/read-write telemetry, frame-level integrity inspection across <code>.mov</code>, <code>.mp4</code>, <code>.mxf</code>, RAW, WAV, and XML assets—ensuring original camera masters remain 100% untouched.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="work-role">06 // DIRECT SHARE P2P</span>
+            <h3>Encrypted HTTPS Delivery from Set</h3>
+            <p class="muted">
+              Built-in multi-file peer-to-peer transfer module allowing editors and producers to pull dailies, proxies, and wrap logs over secure HTTPS links without third-party cloud caps or upload delays.
+            </p>
+          </article>
+        </div>
+
+        <div style="margin-top:34px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+          <a href="https://wa.me/918700369077?text=Hi%20RSR%20Films%2C%20I%20would%20like%20a%20live%20demo%20of%20RSR%20DIT%20Assist%20(macOS)%20or%20to%20book%20on-set%20DIT%20services." target="_blank" rel="noopener" class="btn btn-primary">Request Mac Demo / Book DIT ↗</a>
+          <a href="portfolio.html?filter=dit" class="btn btn-outline">View 53 Verified DIT Credits →</a>
+          <a href="website-development.html" class="btn btn-ghost">Website &amp; Software Studio →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="data.js?v=54"></script>
+  <script src="components.js?v=54"></script>
+  <script src="app.js?v=54"></script>
+</body>
+</html>

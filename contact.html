@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — RSR FILMS | Book Production or Website Build</title>
+  <meta name="description" content="Contact Rahul Singh Rathore at RSR FILMS (Greater Noida & New Delhi) for Line Production, DIT, Post-Production, Cinematography, or Website Design & Development." />
+  <link rel="icon" type="image/png" href="assets/rsr-logo-gold.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=54" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="text-align:center;">
+        <span class="breadcrumb">CONTACT</span>
+        <h1>LET'S CREATE SOMETHING GREAT.</h1>
+        <p class="lead" style="margin:0 auto;">
+          Tell us about your upcoming shoot, post-production timeline, DIT booking, or business website.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-info-col">
+          <div class="info-cards" style="margin-top:0;">
+            <div class="info-card">
+              <span class="info-label">Phone / WhatsApp</span>
+              <div class="phone-list">
+                <a href="tel:+918700369077">(+91) 8700369077</a>
+                <a href="tel:+919205758008">(+91) 9205758008</a>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Email Address</span>
+              <a href="mailto:rsrfilmsmail@gmail.com">rsrfilmsmail@gmail.com</a>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Registered Office (Primary)</span>
+              <p>RSR Film, Haldwani Mor, Greater Noida, Uttar Pradesh - 201306</p>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Studio Office (Delhi)</span>
+              <p>RSR Films, Vishwakarma Colony, Pul Prahladpur, New Delhi - 110044</p>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Official Profiles</span>
+              <div class="phone-list">
+                <a href="https://rsrfilms.in" target="_blank" rel="noopener">rsrfilms.in</a>
+                <a href="https://www.instagram.com/rsrfilmsofficial/" target="_blank" rel="noopener">Instagram (@rsrfilmsofficial)</a>
+                <a href="https://www.youtube.com/@rsrfilmsofficial" target="_blank" rel="noopener">YouTube (@rsrfilmsofficial)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="inquiryForm">
+          <h3>Start a Project</h3>
+          <div class="field-row">
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" placeholder="Your full name" required />
+            </label>
+            <label>
+              <span>Company / Brand Name</span>
+              <input type="text" name="company" placeholder="Studio / Brand / Agency" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              <span>Service Needed</span>
+              <select name="service">
+                <option value="Film & Video Production">Film &amp; Video Production</option>
+                <option value="Line Production">Line Production</option>
+                <option value="Digital Imaging Technician (DIT)">DIT &amp; Data Management</option>
+                <option value="Cinematography">Cinematography</option>
+                <option value="Video Editing & Colour Grading">Video Editing &amp; Colour Grading</option>
+                <option value="Photography & Social Media">Photography &amp; Social Media</option>
+                <option value="Website Design & Development">Website Design &amp; Development</option>
+              </select>
+            </label>
+            <label>
+              <span>Timeline</span>
+              <select name="timeline">
+                <option value="Immediate / This Week">Immediate / This Week</option>
+                <option value="Within 2 Weeks">Within 2 Weeks</option>
+                <option value="This Month">This Month</option>
+                <option value="Flexible / Planning">Flexible / Planning</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Email or Phone / WhatsApp</span>
+            <input type="text" name="contact" placeholder="you@company.com or +91 ..." required />
+          </label>
+          <label>
+            <span>Project Description</span>
+            <textarea name="details" rows="3" placeholder="Shoot dates, location, deliverable format, or website goals..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Project Enquiry</button>
+            <button type="button" class="btn btn-outline" id="whatsappBriefBtn">Send via WhatsApp ↗</button>
+            <button type="button" class="btn btn-ghost" id="copyBriefBtn">Copy Brief</button>
+          </div>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="data.js?v=54"></script>
+  <script src="components.js?v=54"></script>
+  <script src="app.js?v=54"></script>
+</body>
+</html>
