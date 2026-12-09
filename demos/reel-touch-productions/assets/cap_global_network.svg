@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0B1118"/>
+  <g stroke="#294866" stroke-width="1" opacity="0.45">
+    <ellipse cx="400" cy="225" rx="310" ry="150" fill="none"/>
+    <ellipse cx="400" cy="225" rx="210" ry="150" fill="none"/>
+    <ellipse cx="400" cy="225" rx="100" ry="150" fill="none"/>
+    <line x1="70" y1="225" x2="730" y2="225"/><line x1="400" y1="55" x2="400" y2="395"/>
+  </g>
+  <g stroke="#CFA456" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <path d="M410 215 Q320 130 225 170"/>
+    <path d="M410 215 Q340 200 280 210"/>
+    <path d="M410 215 Q510 155 585 215"/>
+    <path d="M410 215 Q550 285 655 315"/>
+    <path d="M410 215 Q260 280 140 145"/>
+  </g>
+  <g fill="#CFA456">
+    <circle cx="410" cy="215" r="9"/><circle cx="225" cy="170" r="6"/>
+    <circle cx="280" cy="210" r="6"/><circle cx="585" cy="215" r="6"/>
+    <circle cx="655" cy="315" r="6"/><circle cx="140" cy="145" r="6"/>
+  </g>
+  <circle cx="410" cy="215" r="18" fill="none" stroke="#F0D59B" stroke-width="2"/>
+  <text x="410" y="250" text-anchor="middle" font-family="'SF Mono', monospace" font-size="13" font-weight="700" fill="#F0D59B">INDIA HUBS (11+)</text>
+  <text x="275" y="198" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#C7CBD4">DUBAI • JORDAN</text>
+  <text x="215" y="152" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#C7CBD4">TURKEY • GEORGIA</text>
+  <text x="585" y="198" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#C7CBD4">THAILAND • VIETNAM • SG</text>
+  <text x="645" y="340" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#C7CBD4">NEW ZEALAND</text>
+  <text x="145" y="128" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#C7CBD4">USA • CANADA</text>
+  <text x="400" y="54" text-anchor="middle" font-family="'SF Mono', monospace" font-size="16" font-weight="700" fill="#CFA456" letter-spacing="3">GLOBAL UNIT NETWORK • 21+ DESTINATIONS</text>
+</svg>

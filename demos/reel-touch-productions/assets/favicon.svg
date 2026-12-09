@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D59B" />
+      <stop offset="55%" stop-color="#CFA456" />
+      <stop offset="100%" stop-color="#9A722C" />
+    </linearGradient>
+    <linearGradient id="reelBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1E26" />
+      <stop offset="100%" stop-color="#0D0F14" />
+    </linearGradient>
+    <mask id="reelCutoutMask">
+      <rect x="-350" y="-350" width="700" height="700" fill="white" />
+      <!-- Reel Windows Punched Out -->
+      <circle cx="-102" cy="-58" r="27" fill="black" />
+      <circle cx="102" cy="-58" r="27" fill="black" />
+      <circle cx="-102" cy="58" r="27" fill="black" />
+      <circle cx="102" cy="58" r="27" fill="black" />
+      <circle cx="0" cy="-120" r="19" fill="black" />
+      <circle cx="0" cy="120" r="19" fill="black" />
+      <!-- Unspooling Film Sprockets Punched Out -->
+      <rect x="-48" y="182" width="11" height="6.5" rx="1.5" transform="rotate(14 -42 185)" fill="black" />
+      <rect x="-12" y="191" width="11" height="6.5" rx="1.5" transform="rotate(6 -6 194)" fill="black" />
+      <rect x="26" y="195" width="11" height="6.5" rx="1.5" transform="rotate(-1 32 198)" fill="black" />
+      <rect x="64" y="193" width="11" height="6.5" rx="1.5" transform="rotate(-8 70 196)" fill="black" />
+      <rect x="102" y="187" width="11" height="6.5" rx="1.5" transform="rotate(-14 108 190)" fill="black" />
+      <rect x="140" y="176" width="11" height="6.5" rx="1.5" transform="rotate(-20 146 179)" fill="black" />
+      <rect x="178" y="160" width="11" height="6.5" rx="1.5" transform="rotate(-28 184 163)" fill="black" />
+      <rect x="214" y="140" width="11" height="6.5" rx="1.5" transform="rotate(-35 220 143)" fill="black" />
+      <!-- Center Play Frame Area Punched Clean -->
+      <rect x="-64" y="-92" width="128" height="184" rx="22" fill="black" />
+    </mask>
+  </defs>
+
+  
+
+  <g transform="translate(500, 485) scale(1.48)">
+    <g mask="url(#reelCutoutMask)">
+      <!-- Unspooling 35mm Ribbon -->
+      <path d="M -85 150 C -35 194, 70 202, 168 168 C 215 152, 244 128, 262 110 L 262 152 C 236 178, 198 198, 146 210 C 48 232, -55 216, -112 174 Z"
+            fill="url(#reelBodyGrad)" />
+      <!-- Outer Reel Rim -->
+      <circle cx="0" cy="0" r="182" fill="#0B0C10" stroke="#F4F1EA" stroke-width="8" />
+      <circle cx="0" cy="0" r="166" fill="url(#reelBodyGrad)" />
+    </g>
+
+    <!-- Crisp Cutout & Accent Outlines -->
+    <circle cx="0" cy="0" r="154" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+    <g fill="none" stroke="url(#goldGrad)" stroke-width="3.5">
+      <circle cx="-102" cy="-58" r="27" />
+      <circle cx="102" cy="-58" r="27" />
+      <circle cx="-102" cy="58" r="27" />
+      <circle cx="102" cy="58" r="27" />
+      <circle cx="0" cy="-120" r="19" />
+      <circle cx="0" cy="120" r="19" />
+    </g>
+
+    <!-- Center Play Frame + Play Triangle -->
+    <rect x="-64" y="-92" width="128" height="184" rx="22" fill="#0D0F14" opacity="0.96" />
+    <path d="M 64 4 L 64 -70 A 22 22 0 0 0 42 -92 L -42 -92 A 22 22 0 0 0 -64 -70 L -64 70 A 22 22 0 0 0 -42 92 L 42 92 A 22 22 0 0 0 64 70 L 64 66"
+          fill="none" stroke="#F4F1EA" stroke-width="9" stroke-linecap="round" />
+    <polygon points="-16,-30 -16,30 32,0" fill="none" stroke="url(#goldGrad)" stroke-width="8.5" stroke-linejoin="round" />
+
+    <!-- Fingerprint Touch Mark -->
+    <g transform="translate(64, 34) rotate(-14) scale(1.18)">
+      <ellipse cx="0" cy="0" rx="27" ry="33" fill="#0D0F14" />
+      <g fill="none" stroke-linecap="round" stroke-width="3.2">
+        <path d="M -3 11 L -3 -2 A 3.5 4.5 0 0 1 4 -2 L 4 8" stroke="#CFA456" />
+        <path d="M -9 14 L -9 -4 A 9 10.5 0 0 1 9 -4 L 9 5" stroke="#F4F1EA" />
+        <path d="M 9 11 L 9 16" stroke="#CFA456" />
+        <path d="M -14.5 16 C -15.5 3, -14.5 -13, 0 -16.5 C 14.5 -13, 15.5 1, 14.5 13" stroke="#CFA456" />
+        <path d="M -19.5 11 C -21 -5, -17 -21, 0 -23.5 C 17 -21, 21 -5, 19.5 7" stroke="#F4F1EA" />
+        <path d="M -11 22 C -3 25, 6 24, 13.5 19" stroke="#F4F1EA" />
+        <path d="M -14 -22 C -6 -28.5, 6 -28.5, 14 -22" stroke="#CFA456" />
+        <path d="M -6 27.5 C 0 29.5, 6 28, 11 24.5" stroke="#CFA456" />
+      </g>
+    </g>
+  </g>
+  
+</svg>

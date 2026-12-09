@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0D1218"/>
+  <g stroke="#397367" stroke-opacity="0.25" stroke-width="1">
+    <path d="M0 75 H800 M0 150 H800 M0 225 H800 M0 300 H800 M0 375 H800"/>
+    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  </g>
+  <rect x="76" y="110" width="210" height="230" rx="10" fill="#121A22" stroke="#53B89E" stroke-width="2"/>
+  <rect x="305" y="110" width="210" height="230" rx="10" fill="#121A22" stroke="#CFA456" stroke-width="2"/>
+  <rect x="534" y="110" width="190" height="230" rx="10" fill="#121A22" stroke="#53B89E" stroke-width="2"/>
+  <text x="181" y="160" text-anchor="middle" font-family="'SF Mono', monospace" font-size="13" fill="#53B89E">GOVT PERMITS</text>
+  <rect x="122" y="195" width="118" height="36" rx="4" fill="#53B89E" fill-opacity="0.18" stroke="#53B89E"/>
+  <text x="181" y="218" text-anchor="middle" font-family="'SF Mono', monospace" font-size="13" font-weight="700" fill="#A4F4DF">✓ CLEARED</text>
+  <text x="181" y="275" text-anchor="middle" font-family="'Avenir Next', sans-serif" font-size="14" fill="#C7CBD4">ASI / Civic / Aviation</text>
+
+  <text x="410" y="160" text-anchor="middle" font-family="'SF Mono', monospace" font-size="13" fill="#CFA456">UNIT &amp; RIGGING</text>
+  <path d="M340 230 H480 M360 210 L460 210" stroke="#CFA456" stroke-width="3" stroke-dasharray="10 6"/>
+  <circle cx="365" cy="245" r="14" fill="#0D1218" stroke="#CFA456" stroke-width="3"/>
+  <circle cx="455" cy="245" r="14" fill="#0D1218" stroke="#CFA456" stroke-width="3"/>
+  <text x="410" y="290" text-anchor="middle" font-family="'Avenir Next', sans-serif" font-size="14" fill="#F4F1EA">Vanity • Cranes • Set Build</text>
+
+  <text x="629" y="160" text-anchor="middle" font-family="'SF Mono', monospace" font-size="13" fill="#53B89E">SECURITY &amp; BASE</text>
+  <polygon points="629,188 664,205 664,242 629,264 594,242 594,205" fill="#53B89E" fill-opacity="0.16" stroke="#53B89E" stroke-width="2.2"/>
+  <text x="629" y="295" text-anchor="middle" font-family="'Avenir Next', sans-serif" font-size="14" fill="#C7CBD4">Crew Base &amp; Catering</text>
+  <text x="76" y="72" font-family="'SF Mono', monospace" font-size="16" font-weight="700" fill="#F4F1EA" letter-spacing="2">LINE PRODUCTION &amp; UNIT LOGISTICS</text>
+</svg>
