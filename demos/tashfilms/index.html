@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASH FILMS CREATIONS — TV Commercials, Music Videos &amp; Film Production</title>
+  <meta name="description" content="Official portfolio of Tash Films Creations (@tashfilms.creations) — specialized in TV Commercials, Music Videos, OTT Web Series, Automotive Shoots, and Line Production across India." />
+  <meta property="og:title" content="TASH FILMS CREATIONS — Movie &amp; Television Studio" />
+  <meta property="og:description" content="TV Commercials · Music Videos · OTT Web Series · Line Production" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=27" />
+</head>
+<body class="is-intro-active">
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Creative Camera-Reel Opening Preloader -->
+  <div class="reel-preloader" id="reelPreloader" role="dialog" aria-label="Loading Tash Films Creations Cinema Experience">
+    <div class="sprocket-strip left" aria-hidden="true"></div>
+    <div class="sprocket-strip right" aria-hidden="true"></div>
+
+    <div class="reel-stage">
+      <div class="dual-reels" aria-hidden="true">
+        <div class="film-reel-wheel">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="film-reel-wheel reverse">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="reel-gate">
+        <div class="gate-meta">
+          <span class="rec-dot"></span>
+          <span>REEL 01 // LOADING FILM GATE</span>
+          <span id="reelCounter">00 / 24 FPS</span>
+        </div>
+        <div class="gate-brand">
+          <img src="assets/logo.svg" alt="Tash Films Creations" />
+        </div>
+        <div class="gate-progress-track">
+          <div class="gate-progress-fill" id="reelProgressFill"></div>
+        </div>
+        <div class="gate-sub">ROLLING CAMERA · PREPARING 3D STUDIO RIG</div>
+      </div>
+
+      <button class="skip-intro-btn" id="skipIntroBtn" type="button">SKIP INTRO ↗</button>
+    </div>
+
+    <div class="iris-curtain" aria-hidden="true"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="topNav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Tash Films Creations Home">
+        <img src="assets/logo.svg" alt="Tash Films Creations Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#cameraStage" data-jump-phase="0.45">BTS &amp; Projects</a>
+        <a href="#studio">Studio</a>
+        <a href="#services">Services</a>
+        <a href="#works">Works</a>
+        <a href="#brands">Brands</a>
+        <a href="#contact" class="nav-cta">Book Production</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#cameraStage" data-jump-phase="0.45">BTS &amp; Projects</a>
+      <a href="#studio">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#works">Works</a>
+      <a href="#brands">Brands</a>
+      <a href="#contact">Book Production</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (Camera Zoom-Out + Crossfading Production Slider) -->
+    <section class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides" aria-hidden="true">
+        <div class="hero-slide active" style="background-image: url('assets/hero-set.jpg');" data-caption="UNIT 01 · RUSSIAN ARM TRACKING RIG"></div>
+        <div class="hero-slide" style="background-image: url('assets/hero-bike-rig.jpg');" data-caption="UNIT 02 · STUNT TRACKING &amp; SMOKE UNIT"></div>
+        <div class="hero-slide" style="background-image: url('assets/bts-palace.jpg');" data-caption="UNIT 03 · HERITAGE PALACE JIB CRANE"></div>
+        <div class="hero-slide" style="background-image: url('https://i.ytimg.com/vi/6lWz0vbaXVI/hqdefault.jpg');" data-caption="UNIT 04 · KIA AUTOMOTIVE NIGHT TVC"></div>
+        <div class="hero-slide" style="background-image: url('assets/ig/mercedes-gwagon.jpg');" data-caption="UNIT 05 · MERCEDES G-CLASS FOREST UNIT"></div>
+      </div>
+      <div class="hero-vignette"></div>
+
+      <div class="vf-hud" aria-hidden="true">
+        <span class="vf-corner tl"></span>
+        <span class="vf-corner tr"></span>
+        <span class="vf-corner bl"></span>
+        <span class="vf-corner br"></span>
+        <div class="vf-bar">
+          <span class="vf-left"><span class="rec-dot"></span><span id="heroSlideCaption">UNIT 01 · RUSSIAN ARM TRACKING RIG</span></span>
+          <span class="vf-domain">@TASHFILMS.CREATIONS</span>
+        </div>
+      </div>
+
+      <div class="hero-slide-dots" id="heroSlideDots" aria-label="Hero showcase slides"></div>
+
+      <div class="container hero-content">
+        <div class="hero-kicker">OFFICIAL STUDIO PROFILE &nbsp;//&nbsp; TASHFILMSCREATIONS.COM</div>
+        <h1 class="hero-title">
+          <span class="title-main">TASH FILMS<br />CREATIONS</span>
+          <span class="title-sub">TV Commercials, Music Videos &amp; Cinema Execution</span>
+        </h1>
+        <p class="hero-roles">
+          TV Commercials &nbsp;|&nbsp; Music Videos &nbsp;|&nbsp; OTT Web Series &nbsp;|&nbsp; Automotive &amp; Line Production
+        </p>
+        <div class="hero-actions">
+          <a href="#cameraStage" class="btn btn-primary">Watch Showreel ↓</a>
+          <a href="#works" class="btn btn-ghost">Explore All Works</a>
+          <button type="button" class="btn btn-outline" id="replayIntroBtn">Replay Reel Intro ↻</button>
+        </div>
+      </div>
+
+      <a href="#cameraStage" class="scroll-cue" aria-label="Scroll to Showreel">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Brand Ticker -->
+    <div class="credits-strip" aria-label="Featured Brand Collaborations">
+      <div class="credits-track" id="brandsTicker"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCROLL-DRIVEN 3D CAMERA MOVEMENT -> MONITOR DISPLAY -> ZOOM OUT BTS -->
+    <!-- =================================================================== -->
+    <section class="camera-stage-section" id="cameraStage" aria-label="Interactive 3D Camera Showcase">
+      <div class="camera-sticky-viewport">
+        <!-- Ambient Cinema Grid & Volumetric Glow -->
+        <div class="stage-atmosphere" aria-hidden="true">
+          <div class="stage-grid-floor"></div>
+          <div class="stage-bokeh-orb orb-1"></div>
+          <div class="stage-bokeh-orb orb-2"></div>
+        </div>
+
+        <!-- Stage Top HUD -->
+        <div class="stage-hud-top">
+          <div class="stage-phase-label" id="stagePhaseLabel">PHASE 01 // CAMERA DOLLY IN</div>
+          <div class="stage-phase-pills">
+            <button type="button" class="phase-pill active" data-phase="0.12">01 · Camera Lock</button>
+            <button type="button" class="phase-pill" data-phase="0.46">02 · Display Reel</button>
+            <button type="button" class="phase-pill" data-phase="0.90">03 · Pull Out → BTS</button>
+          </div>
+          <div class="stage-timecode" id="stageTimecode">TC 01:00:00:00</div>
+        </div>
+
+        <!-- 3D Perspective Stage -->
+        <div class="camera-3d-world">
+          <!-- Behind-The-Scenes Layer revealed when camera zooms out -->
+          <div class="bts-backdrop-wall" id="btsBackdropWall" aria-hidden="true">
+            <div class="bts-wall-head">
+              <span class="eyebrow">CAMERA ZOOM-OUT // BEHIND THE SCENES</span>
+              <h3>On-Set Units, Tracking Rigs &amp; Production Scale</h3>
+            </div>
+            <div class="bts-wall-grid" id="btsWallGrid"></div>
+          </div>
+
+          <!-- Large Custom 3D Cinema Camera Rig -->
+          <div class="cam-rig-3d" id="camRig3d">
+            <!-- Top Cheeseplate Handle + Dual 35mm Magazine Reels -->
+            <div class="cam-top-assembly">
+              <div class="cam-magazine">
+                <div class="mag-reel" id="magReelLeft"><span></span><span></span><span></span></div>
+                <div class="mag-reel" id="magReelRight"><span></span><span></span><span></span></div>
+              </div>
+              <div class="cam-handle">
+                <span class="arri-badge">CINE-01</span>
+                <span>TASH-CAM // RAW 4.6K</span>
+                <span class="tally-led"></span>
+              </div>
+            </div>
+
+            <!-- Main Camera Chassis + Matte Box Optics + Director's Monitor + Side OLED -->
+            <div class="cam-chassis">
+              <!-- Protruding Matte Box & Anamorphic Cinema Lens -->
+              <div class="cam-lens-barrel">
+                <div class="matte-box">
+                  <div class="french-flag"></div>
+                  <div class="lens-hood">
+                    <div class="lens-iris"></div>
+                  </div>
+                </div>
+                <div class="cinema-rods">
+                  <span class="rod"></span>
+                  <div class="follow-focus" id="followFocusWheel" title="Follow Focus Gear"></div>
+                  <span class="rod"></span>
+                </div>
+                <span class="lens-spec">ANAMORPHIC PRIME · 50MM T1.4</span>
+              </div>
+
+              <!-- Glowing Director's Camera Display (All 38 Projects Showcase Inside!) -->
+              <div class="cam-monitor-bezel">
+                <div class="monitor-top-bar">
+                  <span><span class="rec-dot"></span>REC · RAW 4.6K</span>
+                  <div class="monitor-cat-tabs" id="monitorCatTabs" role="tablist" aria-label="Filter camera display clips">
+                    <button type="button" class="mcat-btn active" data-mcat="all">ALL</button>
+                    <button type="button" class="mcat-btn" data-mcat="tvc">TVC</button>
+                    <button type="button" class="mcat-btn" data-mcat="ott">OTT</button>
+                    <button type="button" class="mcat-btn" data-mcat="music">MV</button>
+                  </div>
+                  <span id="monitorClipCode">CLIP 01 / 38</span>
+                </div>
+
+                <div class="monitor-screen" id="monitorScreen">
+                  <!-- Populated dynamically by app.js from TASH_CAMERA_REELS -->
+                </div>
+
+                <div class="monitor-scrubber" id="monitorScrubber" aria-label="Quick clip selector"></div>
+
+                <div class="monitor-bottom-bar">
+                  <span id="monitorSpecs">CINEMA 4.6K · RUSSIAN ARM · 24FPS</span>
+                  <div class="monitor-controls">
+                    <button type="button" id="clipPrevBtn" aria-label="Previous clip">◀ PREV</button>
+                    <button type="button" id="clipInspectBtn" class="inspect-btn">INSPECT ↗</button>
+                    <button type="button" id="clipNextBtn" aria-label="Next clip">NEXT ▶</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side Camera Status Module & SDI Ports -->
+              <div class="cam-side-module" aria-hidden="true">
+                <div class="side-oled">
+                  <span class="oled-k">EI</span>
+                  <span class="oled-v">800</span>
+                </div>
+                <div class="side-oled">
+                  <span class="oled-k">FPS</span>
+                  <span class="oled-v">24.0</span>
+                </div>
+                <div class="side-oled">
+                  <span class="oled-k">SHUTTER</span>
+                  <span class="oled-v">180°</span>
+                </div>
+                <div class="sdi-ports">
+                  <i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Scroll Progress Bar -->
+        <div class="stage-hud-bottom">
+          <span class="scroll-hint-text" id="stageHintText">Scroll down to pan camera &amp; cycle projects inside display</span>
+          <div class="stage-progress-track">
+            <div class="stage-progress-bar" id="stageProgressBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Studio Profile -->
+    <section class="section studio" id="studio">
+      <div class="container split-grid">
+        <div class="studio-card reveal">
+          <div class="studio-card-head">
+            <span class="mono-tag">PRODUCTION SLATE // 01</span>
+            <span class="live-pill"><span class="rec-dot"></span> ACTIVE UNIT</span>
+          </div>
+
+          <div class="slate-body">
+            <div class="slate-emblem">
+              <img src="assets/logo.svg" alt="Tash Films Creations Emblem" />
+            </div>
+            <p class="slate-quote">
+              “Specialised in TV Commercials, Music Videos, Films and Webseries.”
+            </p>
+            <div class="highlights-wrap">
+              <span class="highlights-label">IG STORY HIGHLIGHTS · FOUNDER @AADESHGOLA</span>
+              <div class="highlights-pills" id="highlightsPills"></div>
+            </div>
+          </div>
+
+          <div class="studio-card-foot">
+            <a href="https://www.instagram.com/tashfilms.creations/" target="_blank" rel="noopener" class="ig-link">
+              Follow @tashfilms.creations ↗
+            </a>
+            <span class="mono-muted">INDIA</span>
+          </div>
+        </div>
+
+        <div class="studio-copy reveal">
+          <span class="eyebrow">01 / STUDIO PROFILE</span>
+          <h2>Built For Commercial Scale &amp; Cinematic Precision</h2>
+          <p class="lead">
+            <strong>Tash Films Creations</strong> is a full-service movie, television, and advertising production studio delivering end-to-end execution for leading automotive brands, consumer tech giants, OTT platforms, and chart-topping music labels.
+          </p>
+          <p class="muted">
+            From closed-road tracking-rig shoots for Mercedes-Benz and Škoda to multi-crore music video sets and multi-season OTT web series schedules, our production units orchestrate locations, permits, equipment, and crew logistics seamlessly.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-num" id="statProductions">148+</span>
+              <span class="stat-label">Cataloged Works</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="statViews">1B+</span>
+              <span class="stat-label">Music Video Views</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="statFollowers">9.5K+</span>
+              <span class="stat-label">IG Community</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="statVerticals">4</span>
+              <span class="stat-label">Core Verticals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Services -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / CAPABILITIES</span>
+            <h2>Film Production &amp; Line Execution</h2>
+          </div>
+          <p class="section-note">Engineered for agency TVCs, automotive units, OTT series, and music videos.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Selected Works -->
+    <section class="section works" id="works">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / SELECTED WORKS</span>
+            <h2>Commercials, OTT Series &amp; Music Videos</h2>
+          </div>
+          <p class="section-note">Select any production card to inspect campaign details and credits.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter productions by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All Works <span class="filter-count" id="countAll">0</span>
+          </button>
+          <button class="filter-btn" data-filter="tvc" role="tab" aria-selected="false">
+            TV Commercials <span class="filter-count" id="countTvc">0</span>
+          </button>
+          <button class="filter-btn" data-filter="ott" role="tab" aria-selected="false">
+            OTT &amp; Web Series <span class="filter-count" id="countOtt">0</span>
+          </button>
+          <button class="filter-btn" data-filter="music" role="tab" aria-selected="false">
+            Music Videos <span class="filter-count" id="countMusic">0</span>
+          </button>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Brands & Labels -->
+    <section class="section brands" id="brands">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">04 / CLIENTELE &amp; COLLABORATIONS</span>
+            <h2>Trusted By Iconic Brands &amp; Labels</h2>
+          </div>
+          <p class="section-note">Portfolio footprint documented across @tashfilms.creations.</p>
+        </div>
+
+        <div class="client-groups">
+          <div class="client-group reveal">
+            <h3>Automotive &amp; Mobility</h3>
+            <div class="client-pills">
+              <button type="button" class="client-pill-btn" data-work-id="mercedes-benz-amg">Mercedes-Benz ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="skoda-campaign">Škoda ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="kia-ev-campaign">KIA ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="honda-fest">Honda ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="tvs-apache-scooter">TVS Motor ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="bridgestone-tires">Bridgestone ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="motul-tvc">Motul ↗</button>
+            </div>
+          </div>
+
+          <div class="client-group reveal">
+            <h3>Tech, Retail &amp; Enterprise</h3>
+            <div class="client-pills">
+              <button type="button" class="client-pill-btn" data-work-id="vivo-tvc">Vivo ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="amazon-fire-tv">Amazon Fire TV ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="amazon-global-selling">Amazon Global Selling ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="lg-tvc">LG ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="uti-mutual-fund">UTI Mutual Fund ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="porter-tvc">Porter ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="bumble-india">Bumble ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="lifestyle-fashion">Lifestyle ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="patanjali-tvc">Patanjali ↗</button>
+            </div>
+          </div>
+
+          <div class="client-group reveal">
+            <h3>OTT &amp; Music Releases</h3>
+            <div class="client-pills">
+              <button type="button" class="client-pill-btn" data-work-id="college-romance">College Romance ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="flames-series">Flames ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="sk-sir-ki-class">SK Sir Ki Class ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="jamna-paar">Jamna Paar ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="filhaal-2">Filhaal 2 ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="baawla">Baawla ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="paris-ka-trip">Paris Ka Trip ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="titliaan-warga">Titliaan Warga ↗</button>
+              <button type="button" class="client-pill-btn" data-work-id="big-dance-records">Big Dance Records ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Contact -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">05 / BOOK A PRODUCTION</span>
+          <h2>Let’s Shoot Your Next Campaign</h2>
+          <p class="lead">
+            Looking for an experienced line-production partner for a TV commercial, automotive shoot, music video, or OTT schedule? Share your brief below.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="contact-label">INSTAGRAM OFFICIAL</span>
+              <a href="https://www.instagram.com/tashfilms.creations/" target="_blank" rel="noopener">@tashfilms.creations ↗</a>
+            </div>
+            <div class="contact-card">
+              <span class="contact-label">FOUNDER</span>
+              <a href="https://www.instagram.com/aadeshgola/" target="_blank" rel="noopener">@aadeshgola ↗</a>
+            </div>
+            <div class="contact-card">
+              <span class="contact-label">PRODUCTION INQUIRIES</span>
+              <a href="mailto:hello@tashfilmscreations.com">hello@tashfilmscreations.com</a>
+            </div>
+            <div class="contact-card">
+              <span class="contact-label">OPERATIONS</span>
+              <span>Pan-India &amp; International Units</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form reveal" id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="clientName">Your Name / Designation</label>
+              <input type="text" id="clientName" name="clientName" placeholder="Enter Your Name" required />
+            </div>
+            <div class="field">
+              <label for="clientEmail">Work Email</label>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="name@agency.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="projectType">Project Format</label>
+              <select id="projectType" name="projectType">
+                <option value="TV Commercial (TVC)">TV Commercial (TVC)</option>
+                <option value="Automotive / Tracking Shoot">Automotive / Tracking Shoot</option>
+                <option value="Music Video">Music Video</option>
+                <option value="OTT / Web Series">OTT / Web Series</option>
+                <option value="Feature Film / Other">Feature Film / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="shootCity">Target Location(s)</label>
+              <input type="text" id="shootCity" name="shootCity" placeholder="Mumbai, Delhi NCR, Himachal..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectBrief">Project Brief &amp; Tentative Dates</label>
+            <textarea id="projectBrief" name="projectBrief" rows="4" placeholder="Share shoot days, deliverables, camera/rig needs, or schedule window..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Prepare Production Brief</button>
+            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Tash Films Creations" class="footer-logo" />
+        <span>© <span id="yearNow"></span> Tash Films Creations. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/tashfilms.creations/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#cameraStage">Showreel</a>
+        <a href="#works">Works</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="data.js?v=27"></script>
+  <script src="app.js?v=27"></script>
+</body>
+</html>
