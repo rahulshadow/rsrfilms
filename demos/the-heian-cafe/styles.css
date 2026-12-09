@@ -1472,6 +1472,87 @@ img { max-width: 100%; display: block; }
   color: #16a34a;
   flex-shrink: 0;
 }
+.instagram-handle-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.instagram-handle-link:hover {
+  text-decoration: underline;
+}
+.instagram-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  color: #ffffff;
+  text-decoration: none;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(214, 36, 159, 0.25);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.instagram-icon-btn--sm {
+  width: 28px;
+  height: 28px;
+}
+.instagram-icon-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.instagram-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(214, 36, 159, 0.08);
+  border-color: rgba(214, 36, 159, 0.28);
+  color: var(--text);
+}
+.instagram-action-btn:hover {
+  background: rgba(214, 36, 159, 0.15);
+}
+.instagram-action-btn svg {
+  color: #d6249f;
+  flex-shrink: 0;
+}
+.footer-sep {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+.wa-topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.wa-topic-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.wa-topic-pill:hover {
+  border-color: var(--oak);
+  color: var(--text);
+}
+.wa-topic-pill.is-active {
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(37, 211, 102, 0.45);
+  color: var(--text);
+}
+.wa-preview-hint {
+  margin: 6px 0 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
 .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
 .reserve-card h3 {
@@ -1557,6 +1638,7 @@ img { max-width: 100%; display: block; }
 .footer-contact-strip {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   font-size: 0.86rem;
 }

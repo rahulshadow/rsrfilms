@@ -2133,6 +2133,47 @@
     requestAnimationFrame(tick);
   }
 
+  const WA_MESSAGES = {
+    menu: {
+      hint: 'WhatsApp message pre-loaded with 1–3 quick reply options.',
+      text: "Hello Manish (The Heian Cafe),\n\nI'm connecting via The Heian Cafe website. Please let me know about:\n1. Table Reservation / Lounge Visit\n2. Bulk Cold Brew, Catering & Events\n3. Business / Client Inquiry\n\nYou can reply with 1, 2, or 3 — thank you!"
+    },
+    table: {
+      hint: 'Auto-message set for Campus Table Reservation / Lounge Visit.',
+      text: "Hello Manish (The Heian Cafe),\n\nI'd like to inquire about a Table Reservation / Lounge Visit:\n• Campus (North / South):\n• Guests & Preferred Time:\n\nLooking forward to your reply!"
+    },
+    catering: {
+      hint: 'Auto-message set for Bulk Cold Brew, Catering & Group Events.',
+      text: "Hello Manish (The Heian Cafe),\n\nI'd like details regarding Group Bookings, Bulk Cold Brew, or Events & Pantry Orders.\nPlease share packages & availability!"
+    },
+    client: {
+      hint: 'Auto-message set for Client / Partnership Inquiry.',
+      text: "Hello Manish (The Heian Cafe),\n\nI'd like to connect regarding a Client / Partnership Inquiry.\nPlease share a good time to discuss!"
+    }
+  };
+
+  function initWhatsAppPresets() {
+    const pills = document.querySelectorAll('[data-wa-preset]');
+    const links = document.querySelectorAll('a[data-wa-link]');
+    const hintEl = document.getElementById('waPreviewHint');
+    if (!pills.length || !links.length) return;
+
+    const applyPreset = (key) => {
+      const cfg = WA_MESSAGES[key] || WA_MESSAGES.menu;
+      const href = `https://wa.me/919560584167?text=${encodeURIComponent(cfg.text)}`;
+      links.forEach((a) => { a.setAttribute('href', href); });
+      pills.forEach((p) => p.classList.toggle('is-active', p.dataset.waPreset === key));
+      if (hintEl) hintEl.textContent = cfg.hint;
+    };
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.waPreset || 'menu'));
+    });
+    applyPreset('menu');
+  }
+
+  initWhatsAppPresets();
+
   window.HeianAppApi = {
     getMenuItems: () => MENU_ITEMS,
     renderMenu: () => renderMenu(),
