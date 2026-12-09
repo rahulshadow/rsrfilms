@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Heian Café — Store Admin, Billing &amp; Sales Audit</title>
+  <link rel="icon" href="assets/heian-crest.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --card: #ffffff;
+      --border: rgba(158, 107, 67, 0.22);
+      --border-strong: rgba(158, 107, 67, 0.42);
+      --text: #231c16;
+      --muted: #6c5e52;
+      --gold: #9e6b43;
+      --gold-bright: #b89352;
+      --green: #3f6a47;
+      --red: #b9382c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(184, 147, 82, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    .lock-screen, .bill-modal {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(35, 28, 22, 0.56); backdrop-filter: blur(10px);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .lock-screen[hidden], .bill-modal[hidden] { display: none; }
+
+    .lock-card {
+      width: min(400px, 100%); padding: 32px; border-radius: 22px;
+      background: #ffffff; border: 1px solid var(--border-strong); text-align: center;
+      box-shadow: 0 24px 60px rgba(35, 28, 22, 0.16);
+    }
+    .lock-card h2 { margin: 10px 0 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; }
+    .lock-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; }
+    .lock-card input {
+      width: 100%; padding: 13px 16px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #faf6ef;
+      color: var(--text); font: inherit; font-size: 1.1rem; letter-spacing: 0.25em;
+      text-align: center; margin-bottom: 14px;
+    }
+    .lock-error { color: var(--red); font-size: 0.84rem; min-height: 20px; margin-top: 8px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 28px; border-bottom: 1px solid var(--border);
+      background: rgba(250, 246, 239, 0.96);
+      position: sticky; top: 0; z-index: 40;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
+      border: 1.5px solid var(--gold); background: #efe6d8;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; line-height: 1; }
+    .brand small { color: var(--muted); font-size: 0.78rem; }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04); font-size: 0.8rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .btn {
+      border: 1px solid var(--border); background: #fff;
+      color: var(--text); padding: 9px 15px; border-radius: 999px;
+      font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #7d4e2a); color: #fff; border-color: transparent; }
+    .btn-accept { background: linear-gradient(135deg, #4f7857, #35583c); color: #fff; border-color: transparent; }
+    .btn-decline { background: rgba(185, 56, 44, 0.1); color: #9c2b21; border-color: rgba(185, 56, 44, 0.35); }
+
+    .wrap { width: min(1240px, calc(100% - 40px)); margin: 22px auto 60px; }
+
+    .admin-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04); color: var(--muted); font: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.is-active { background: var(--gold-bright); color: #170d07; border-color: transparent; }
+
+    .outlet-select {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: var(--text); font: inherit; font-size: 0.84rem;
+    }
+
+    .tab-view[hidden] { display: none; }
+
+    .notify-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 20px; border-radius: 16px;
+      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 20px;
+    }
+    .notify-banner.is-visible { display: flex; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-card { padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
+    .stat-card span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.65rem; color: var(--gold-bright); }
+    .stat-card small { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--muted); }
+
+    .columns { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; margin-bottom: 24px; }
+    .panel { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); margin-bottom: 20px; }
+    .panel-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { margin: 0; font-size: 1.12rem; }
+    .order-list { display: grid; gap: 14px; }
+
+    .order-card { padding: 18px; border-radius: 16px; background: #faf6ef; border: 1px solid var(--border); }
+    .order-card--pending { border-color: rgba(184, 147, 82, 0.65); background: rgba(184, 147, 82, 0.09); }
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+    .tag {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .tag-dine { background: rgba(158, 107, 67, 0.14); color: #7a4b28; }
+    .tag-takeaway { background: rgba(63, 106, 71, 0.14); color: #2f5436; }
+    .tag-timer { background: rgba(184, 147, 82, 0.2); color: #73501c; }
+    .tag-status { background: rgba(63, 106, 71, 0.16); color: #2a5332; }
+
+    .order-items {
+      margin: 10px 0; padding: 10px 12px; border-radius: 12px;
+      background: #f3ece1; font-size: 0.88rem; color: var(--muted);
+    }
+    .order-items div { display: flex; justify-content: space-between; padding: 2px 0; }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .empty-state { color: var(--muted); font-size: 0.9rem; padding: 18px 0; text-align: center; }
+
+    /* Audit & Billing Styles */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #faf6ef;
+      color: var(--text); font: inherit; font-size: 0.88rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(158, 107, 67, 0.14); }
+    th { color: #7d4e2a; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .audit-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: 12px; background: #faf6ef;
+      border: 1px solid rgba(158, 107, 67, 0.16); font-size: 0.84rem;
+    }
+
+    /* Printable GST Receipt Modal */
+    .receipt-card {
+      width: min(420px, 100%); background: #fffdf9; color: #161210;
+      border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .receipt-head { text-align: center; border-bottom: 1px dashed #999; padding-bottom: 12px; margin-bottom: 12px; }
+    .receipt-head h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; }
+    .receipt-line { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.88rem; }
+    .receipt-total { border-top: 1px dashed #999; margin-top: 10px; padding-top: 10px; font-weight: 700; font-size: 1rem; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      .bill-modal, .bill-modal * { visibility: visible !important; }
+      .bill-modal { position: absolute; inset: 0; background: #fff; }
+      .no-print { display: none !important; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .columns, .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 16px; }
+      .wrap { width: calc(100% - 20px); margin: 16px auto 40px; }
+      .panel { padding: 14px; border-radius: 16px; }
+      .stats-row { gap: 10px; }
+      .stat-card strong { font-size: 1.35rem; }
+      .audit-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-screen" id="lockScreen">
+    <form class="lock-card" id="pinForm">
+      <div class="brand-badge" style="margin:0 auto;"><img src="assets/brand/heian-logo-serif.jpg" alt="The Heian Café" /></div>
+      <h2>Store Admin Access</h2>
+      <p>Enter your The Heian Café Store PIN to unlock live orders, GST billing &amp; sales audit. (Demo PIN: <b>2026</b>)</p>
+      <input type="password" id="pinInput" placeholder="••••" autocomplete="off" required />
+      <button type="submit" class="btn btn-gold" style="width:100%;padding:12px;">Unlock Console &amp; Enable Sound</button>
+      <div class="lock-error" id="pinError"></div>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge"><img src="assets/brand/heian-logo-serif.jpg" alt="The Heian Café" /></div>
+      <div>
+        <h1>The Heian Café — Store Console &amp; Audit</h1>
+        <small>North Campus (Hudson Lane) &amp; South Campus (Satya Niketan) • Live Orders &amp; Audit</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill"><span class="dot"></span> Store Online • Auto-Cancel: 60s</span>
+      <a href="index.html?edit=1" class="btn btn-gold">✎ Visual Site Editor</a>
+      <button type="button" class="btn" id="soundToggleBtn">Sound: ON</button>
+      <button type="button" class="btn" id="lockBtn">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="admin-nav">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="orders">Live Orders &amp; Queue</button>
+        <button type="button" class="tab-btn" data-tab="reservations">Table Reservations</button>
+        <button type="button" class="tab-btn" data-tab="audit">Sales Audit &amp; GST Billing</button>
+        <button type="button" class="tab-btn" data-tab="clients">Clients / CRM</button>
+        <button type="button" class="tab-btn" data-tab="stock">Menu Stock</button>
+      </div>
+      <select class="outlet-select" id="outletFilter" aria-label="Filter by outlet">
+        <option value="ALL">All Delhi Lounges (North Campus + South Campus)</option>
+        <option value="North Campus">North Campus • Hudson Lane (DU)</option>
+        <option value="South Campus">South Campus • Satya Niketan</option>
+      </select>
+    </div>
+
+    <div class="notify-banner" id="notifyBanner">
+      <div>
+        <strong>New Incoming Order Waiting for Store Acceptance!</strong>
+        <div style="font-size:0.86rem;color:#fde68a;">Accept within 60 seconds to start preparation, otherwise it auto-cancels.</div>
+      </div>
+      <span class="tag tag-timer" id="pendingBadgeCount">1 Pending</span>
+    </div>
+
+    <!-- TAB 1: LIVE ORDERS -->
+    <div class="tab-view" id="tab-orders">
+      <section class="stats-row">
+        <div class="stat-card"><span>Incoming (Needs Accept)</span><strong id="statPending">0</strong></div>
+        <div class="stat-card"><span>Active Kitchen Queue</span><strong id="statActive">0</strong></div>
+        <div class="stat-card"><span>Completed Orders</span><strong id="statDone">0</strong></div>
+        <div class="stat-card"><span>Today's Gross Receiving</span><strong id="statTodayQuick">₹0</strong></div>
+      </section>
+
+      <section class="columns">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>1. Incoming Orders (Requires Acceptance)</h2>
+            <small style="color:var(--muted);">Auto-cancels in 60s if unaccepted</small>
+          </div>
+          <div class="order-list" id="incomingList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>2. Accepted &amp; Kitchen Queue</h2>
+            <small style="color:var(--muted);">Includes 1-click GST Bill print</small>
+          </div>
+          <div class="order-list" id="activeList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: TABLE RESERVATIONS -->
+    <div class="tab-view" id="tab-reservations" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Table Reservations (Live from Website)</h2>
+          <small style="color:var(--muted);">Hudson Lane &amp; Satya Niketan bookings</small>
+        </div>
+        <div class="order-list" id="reservationList"></div>
+      </section>
+    </div>
+
+    <!-- TAB 3: SALES AUDIT & GST BILLING -->
+    <div class="tab-view" id="tab-audit" hidden>
+      <section class="stats-row">
+        <div class="stat-card">
+          <span>Today's Gross Received</span>
+          <strong id="auditTodayGross">₹0</strong>
+          <small id="auditTodayBreak">Net ₹0 + GST ₹0</small>
+        </div>
+        <div class="stat-card">
+          <span>Today's Accepted Orders</span>
+          <strong id="auditTodayCount">0</strong>
+          <small id="auditTodaySplit">Dine-In: 0 • Takeaway: 0</small>
+        </div>
+        <div class="stat-card">
+          <span>This Month's Gross Sales</span>
+          <strong id="auditMonthGross">₹0</strong>
+          <small id="auditMonthBreak">Net ₹0 + GST ₹0</small>
+        </div>
+        <div class="stat-card">
+          <span>Monthly Orders / Cancelled</span>
+          <strong id="auditMonthCount">0</strong>
+          <small id="auditCancelledCount">Cancelled: 0</small>
+        </div>
+      </section>
+
+      <section class="columns">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>GST Settings &amp; Tax Config</h2>
+            <small style="color:var(--muted);">Applied to all new &amp; counter bills</small>
+          </div>
+          <form id="gstForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="gstRateInput">GST Percentage (%)</label>
+                <input type="number" step="0.5" min="0" max="28" id="gstRateInput" value="5" required />
+              </div>
+              <div class="field">
+                <label for="gstinInput">Store GSTIN (Optional on Receipt)</label>
+                <input type="text" id="gstinInput" placeholder="e.g. 09AABCA1234F1Z5" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">Save GST Settings</button>
+            <span id="gstSavedMsg" style="margin-left:10px;font-size:0.84rem;color:#86efac;"></span>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Quick Counter Bill (Walk-In / POS)</h2>
+            <small style="color:var(--muted);">Creates instant SQLite bill + receipt</small>
+          </div>
+          <form id="counterBillForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cbName">Customer / Table</label>
+                <input type="text" id="cbName" placeholder="e.g. Table 4 / Walk-In" required />
+              </div>
+              <div class="field">
+                <label for="cbAmount">Subtotal Amount (₹)</label>
+                <input type="number" min="1" id="cbAmount" placeholder="e.g. 420" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cbItems">Items Summary</label>
+                <input type="text" id="cbItems" placeholder="2x Panda Cold Coffee, 1x Fries" required />
+              </div>
+              <div class="field">
+                <label for="cbOutlet">Outlet &amp; Mode</label>
+                <select id="cbOutlet">
+                  <option value="North Campus • Hudson Lane|dine-in">North Campus • Dine-In</option>
+                  <option value="North Campus • Hudson Lane|takeaway">North Campus • Takeaway</option>
+                  <option value="South Campus • Satya Niketan|dine-in">South Campus • Dine-In</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accept">Generate &amp; Print GST Bill</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Day-Wise Sales Breakdown (Current Month)</h2>
+          <button type="button" class="btn" id="exportCsvBtn">Export CSV Report</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Orders</th><th>Net Sales</th><th>GST Collected</th><th>Gross Received</th></tr>
+            </thead>
+            <tbody id="dailyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Completed Bills &amp; Printable Receipts</h2>
+          <small style="color:var(--muted);">Click any order to print GST invoice</small>
+        </div>
+        <div class="order-list" id="completedBillsList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>System Audit Log Trail</h2>
+          <small style="color:var(--muted);">Every order, status change, cancellation &amp; GST edit</small>
+        </div>
+        <div class="order-list" id="auditLogList"></div>
+      </section>
+    </div>
+
+    <!-- TAB 4: CLIENTS / PHONE CRM -->
+    <div class="tab-view" id="tab-clients" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>The Heian Café Client Directory (Phone Lookup)</h2>
+          <input type="search" id="clientSearchInput" placeholder="Search by mobile number or name..." style="padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.06);color:var(--text);font:inherit;font-size:0.84rem;min-width:250px;" />
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Phone Number</th><th>Client Name</th><th>Total Orders</th><th>Total Spend</th><th>Last Outlet</th><th>Last Visit</th></tr>
+            </thead>
+            <tbody id="clientsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 5: MENU STOCK (IN STOCK / OUT OF STOCK TOGGLE) -->
+    <div class="tab-view" id="tab-stock" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Menu, Ceramic Mugs &amp; Pantry Stock</h2>
+          <small style="color:var(--muted);">Items marked Out of Stock immediately show Sold Out on the customer site</small>
+        </div>
+        <div class="order-list" id="stockList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Printable GST Invoice Modal -->
+  <div class="bill-modal" id="billModal" hidden>
+    <div class="receipt-card" id="receiptCard"></div>
+  </div>
+
+  <script src="order-sync.js"></script>
+  <script>
+    (() => {
+      const sync = window.HeianOrderSync;
+      const esc = sync.escapeHtml;
+      const TOKEN_KEY = 'heian_admin_token';
+
+      let token = sessionStorage.getItem(TOKEN_KEY) || '';
+      let soundEnabled = true;
+      let knownPendingIds = new Set();
+      let currentTab = 'orders';
+      let currentOutlet = 'ALL';
+      let latestOrders = [];
+      let latestAudit = null;
+
+      const lockScreen = document.getElementById('lockScreen');
+      const pinForm = document.getElementById('pinForm');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      const soundBtn = document.getElementById('soundToggleBtn');
+      const billModal = document.getElementById('billModal');
+
+      function setLocked(locked) { lockScreen.hidden = !locked; }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          document.querySelectorAll('.tab-view').forEach((view) => {
+            view.hidden = view.id !== `tab-${currentTab}`;
+          });
+        });
+      });
+
+      document.getElementById('outletFilter').addEventListener('change', (e) => {
+        currentOutlet = e.target.value;
+        renderOrders(latestOrders);
+      });
+
+      soundBtn.addEventListener('click', () => {
+        sync.unlockAudio();
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = `Sound: ${soundEnabled ? 'ON' : 'OFF'}`;
+      });
+
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        token = '';
+        sessionStorage.removeItem(TOKEN_KEY);
+        setLocked(true);
+      });
+
+      pinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        sync.unlockAudio();
+        pinError.textContent = '';
+        const res = await sync.adminLogin(pinInput.value);
+        if (!res.ok) {
+          pinError.textContent = 'Incorrect PIN. Please try again.';
+          return;
+        }
+        token = res.token;
+        sessionStorage.setItem(TOKEN_KEY, token);
+        pinInput.value = '';
+        setLocked(false);
+        refresh();
+      });
+
+      function openBillModal(order) {
+        const gstRate = order.gstRate ?? (latestAudit?.settings?.gstRate ?? 5);
+        const gstAmt = order.gstAmount ?? +(order.total * gstRate / 100).toFixed(2);
+        const grand = order.grandTotal ?? +(order.total + gstAmt).toFixed(2);
+        const cgst = +(gstAmt / 2).toFixed(2);
+        const sgst = +(gstAmt - cgst).toFixed(2);
+        const gstin = latestAudit?.settings?.gstin || '';
+        const dt = new Date(order.createdAt).toLocaleString('en-IN');
+
+        document.getElementById('receiptCard').innerHTML = `
+          <div class="receipt-head">
+            <h3>THE HEIAN CAFÉ</h3>
+            <div style="font-size:0.78rem;">Specialty Coffee &amp; Ceremonial Matcha</div>
+            <div style="font-size:0.75rem;color:#555;margin-top:4px;">${esc(order.slot)}</div>
+            ${gstin ? `<div style="font-size:0.74rem;margin-top:2px;">GSTIN: ${esc(gstin)}</div>` : ''}
+            <div style="font-size:0.74rem;color:#555;">Bill #${esc(order.id)} • ${esc(dt)}</div>
+          </div>
+          <div style="font-size:0.84rem;margin-bottom:8px;">
+            <b>Customer:</b> ${esc(order.customerName)} (${esc(order.orderMode.toUpperCase())})
+          </div>
+          ${(order.items || []).map((it) => `
+            <div class="receipt-line">
+              <span>${Number(it.qty)}× ${esc(it.name)}</span>
+              <span>₹${(Number(it.qty) * Number(it.price)).toFixed(2)}</span>
+            </div>
+          `).join('')}
+          <div class="receipt-total">
+            <div class="receipt-line"><span>Taxable Value</span><span>₹${Number(order.total).toFixed(2)}</span></div>
+            <div class="receipt-line" style="font-weight:500;"><span>CGST (${(gstRate / 2).toFixed(2)}%)</span><span>₹${cgst.toFixed(2)}</span></div>
+            <div class="receipt-line" style="font-weight:500;"><span>SGST (${(gstRate / 2).toFixed(2)}%)</span><span>₹${sgst.toFixed(2)}</span></div>
+            <div class="receipt-line" style="font-size:1.12rem;margin-top:6px;"><span>GRAND TOTAL</span><span>₹${grand.toFixed(2)}</span></div>
+          </div>
+          <div class="no-print" style="display:flex;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn-gold" style="flex:1;" id="printReceiptBtn">Print Receipt</button>
+            <button type="button" class="btn" style="color:#161210;border-color:#999;" id="closeReceiptBtn">Close</button>
+          </div>
+        `;
+        billModal.hidden = false;
+        document.getElementById('printReceiptBtn').onclick = () => window.print();
+        document.getElementById('closeReceiptBtn').onclick = () => { billModal.hidden = true; };
+      }
+
+      function matchesOutlet(slotStr) {
+        if (currentOutlet === 'ALL') return true;
+        return String(slotStr || '').includes(currentOutlet);
+      }
+
+      function renderOrders(allOrders) {
+        latestOrders = allOrders;
+        const orders = allOrders.filter((o) => matchesOutlet(o.slot));
+        const now = Date.now();
+        const pending = orders.filter((o) => o.status === 'PENDING');
+        const active = orders.filter((o) => ['ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
+        const completed = orders.filter((o) => o.status === 'COMPLETED');
+
+        const newlyArrived = allOrders.filter((o) => o.status === 'PENDING' && !knownPendingIds.has(o.id));
+        if (newlyArrived.length > 0 && soundEnabled) sync.playNotificationChime();
+        knownPendingIds = new Set(allOrders.filter((o) => o.status === 'PENDING').map((o) => o.id));
+
+        document.getElementById('statPending').textContent = String(pending.length);
+        document.getElementById('statActive').textContent = String(active.length);
+        document.getElementById('statDone').textContent = String(completed.length);
+
+        const banner = document.getElementById('notifyBanner');
+        banner.classList.toggle('is-visible', pending.length > 0);
+        document.getElementById('pendingBadgeCount').textContent = `${pending.length} Pending`;
+
+        const incomingEl = document.getElementById('incomingList');
+        incomingEl.innerHTML = pending.length === 0
+          ? '<div class="empty-state">No pending requests right now.</div>'
+          : pending.map((o) => {
+            const secsLeft = Math.max(0, Math.ceil((o.expiresAt - now) / 1000));
+            return `
+              <article class="order-card order-card--pending">
+                <div class="order-top">
+                  <strong>${esc(o.id)} • ${esc(o.customerName)} ${(o.clientOrderCount || 0) > 1 ? `<span class="tag tag-status" style="margin-left:6px;">★ Returning (${o.clientOrderCount})</span>` : ''}</strong>
+                  <div style="display:flex;gap:6px;">
+                    <span class="tag ${o.orderMode === 'takeaway' ? 'tag-takeaway' : 'tag-dine'}">${esc(o.orderMode)}</span>
+                    <span class="tag tag-timer">${secsLeft}s left</span>
+                  </div>
+                </div>
+                <div style="font-size:0.84rem;color:var(--muted);">Phone: ${esc(o.customerPhone || 'N/A')} • ${esc(o.slot)}</div>
+                <div class="order-items">
+                  ${(o.items || []).map((it) => `<div><span>${Number(it.qty)}× ${esc(it.name)} (${esc(it.meta)})</span><span>₹${Number(it.qty) * Number(it.price)}</span></div>`).join('')}
+                  <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:6px;color:#f2c994;font-weight:700;">
+                    <span>Incl. ${o.gstRate ?? 5}% GST</span><span>₹${Number(o.grandTotal || o.total).toFixed(2)}</span>
+                  </div>
+                </div>
+                <div class="order-actions">
+                  <button type="button" class="btn btn-accept" data-act="ACCEPTED" data-id="${esc(o.id)}">✓ Accept &amp; Start Prep</button>
+                  <button type="button" class="btn btn-decline" data-act="CANCELLED" data-id="${esc(o.id)}">✕ Decline</button>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+        const activeEl = document.getElementById('activeList');
+        activeEl.innerHTML = active.length === 0
+          ? '<div class="empty-state">Accepted orders appear here.</div>'
+          : active.map((o) => `
+            <article class="order-card">
+              <div class="order-top">
+                <strong>${esc(o.id)} • ${esc(o.customerName)}</strong>
+                <div style="display:flex;gap:6px;">
+                  <span class="tag ${o.orderMode === 'takeaway' ? 'tag-takeaway' : 'tag-dine'}">${esc(o.orderMode)}</span>
+                  <span class="tag tag-status">${esc(o.status)}</span>
+                </div>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);">${esc(o.slot)} • Grand Total: ₹${Number(o.grandTotal || o.total).toFixed(2)}</div>
+              <div class="order-items">
+                ${(o.items || []).map((it) => `<div><span>${Number(it.qty)}× ${esc(it.name)}</span><span>₹${Number(it.qty) * Number(it.price)}</span></div>`).join('')}
+              </div>
+              <div class="order-actions">
+                ${o.status === 'ACCEPTED' ? `<button type="button" class="btn btn-gold" data-act="PREPARING" data-id="${esc(o.id)}">Mark Preparing</button>` : ''}
+                ${['ACCEPTED', 'PREPARING'].includes(o.status) ? `<button type="button" class="btn btn-accept" data-act="READY" data-id="${esc(o.id)}">Mark Ready</button>` : ''}
+                ${o.status === 'READY' ? `
+                  <input type="text" maxlength="4" inputmode="numeric" placeholder="4-digit Code" data-code-input="${esc(o.id)}" style="width:120px;padding:7px 10px;border-radius:999px;border:1px solid var(--border-strong);background:rgba(255,255,255,0.06);color:var(--text);font:inherit;font-size:0.82rem;text-align:center;" />
+                  <button type="button" class="btn btn-accept" data-act="COMPLETED" data-id="${esc(o.id)}">Verify &amp; Complete</button>
+                ` : ''}
+                <button type="button" class="btn" data-bill-id="${esc(o.id)}">Print GST Bill</button>
+              </div>
+            </article>
+          `).join('');
+
+        const completedEl = document.getElementById('completedBillsList');
+        completedEl.innerHTML = completed.length === 0
+          ? '<div class="empty-state">No completed bills yet.</div>'
+          : completed.slice(0, 20).map((o) => `
+            <div class="audit-row">
+              <div>
+                <strong>${esc(o.id)} • ${esc(o.customerName)}</strong>
+                <span style="color:var(--muted);margin-left:8px;">${esc(o.slot)} • ${new Date(o.createdAt).toLocaleString('en-IN')}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong style="color:var(--gold-bright);">₹${Number(o.grandTotal || o.total).toFixed(2)}</strong>
+                <button type="button" class="btn" data-bill-id="${esc(o.id)}">Print Bill</button>
+              </div>
+            </div>
+          `).join('');
+
+        document.querySelectorAll('[data-act]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const reason = btn.dataset.act === 'CANCELLED' ? 'Declined by The Heian Café bar' : '';
+            let pickupCode = '';
+            if (btn.dataset.act === 'COMPLETED') {
+              const codeEl = document.querySelector(`[data-code-input="${CSS.escape(btn.dataset.id)}"]`);
+              pickupCode = codeEl ? codeEl.value.trim() : '';
+            }
+            try {
+              await sync.updateOrderStatus(btn.dataset.id, btn.dataset.act, reason, token, pickupCode);
+              refresh();
+            } catch (err) {
+              alert(err.message || 'Could not update order');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-bill-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ord = latestOrders.find((o) => o.id === btn.dataset.billId);
+            if (ord) openBillModal(ord);
+          });
+        });
+      }
+
+      function renderReservations(list) {
+        const resEl = document.getElementById('reservationList');
+        resEl.innerHTML = list.length === 0
+          ? '<div class="empty-state">No table reservations yet.</div>'
+          : list.map((r) => `
+            <article class="order-card">
+              <div class="order-top">
+                <strong>${esc(r.id)} • ${esc(r.name)} (${esc(r.guests)})</strong>
+                <span class="tag tag-status">${esc(r.status)}</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);">
+                ${esc(r.outlet)} • Time: ${esc(r.preferredTime)} • Phone: ${esc(r.phone)}
+                ${r.note ? ` • Note: "${esc(r.note)}"` : ''}
+              </div>
+              <div class="order-actions">
+                ${r.status === 'PENDING' ? `<button type="button" class="btn btn-accept" data-res-act="CONFIRMED" data-res-id="${esc(r.id)}">Confirm Table</button>` : ''}
+                ${r.status !== 'SEATED' && r.status !== 'CANCELLED' ? `<button type="button" class="btn btn-gold" data-res-act="SEATED" data-res-id="${esc(r.id)}">Mark Seated</button>` : ''}
+                ${r.status !== 'CANCELLED' ? `<button type="button" class="btn btn-decline" data-res-act="CANCELLED" data-res-id="${esc(r.id)}">Cancel</button>` : ''}
+              </div>
+            </article>
+          `).join('');
+
+        resEl.querySelectorAll('[data-res-act]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await sync.updateReservationStatus(btn.dataset.resId, btn.dataset.resAct, token);
+            refresh();
+          });
+        });
+      }
+
+      function renderAudit(audit) {
+        latestAudit = audit;
+        document.getElementById('statTodayQuick').textContent = `₹${audit.today.grossReceived}`;
+        document.getElementById('auditTodayGross').textContent = `₹${audit.today.grossReceived}`;
+        document.getElementById('auditTodayBreak').textContent = `Net ₹${audit.today.netSales} + GST ₹${audit.today.gstCollected}`;
+        document.getElementById('auditTodayCount').textContent = String(audit.today.orders);
+        document.getElementById('auditTodaySplit').textContent = `Dine-In: ${audit.today.dineIn} • Takeaway: ${audit.today.takeaway}`;
+
+        document.getElementById('auditMonthGross').textContent = `₹${audit.month.grossReceived}`;
+        document.getElementById('auditMonthBreak').textContent = `Net ₹${audit.month.netSales} + GST ₹${audit.month.gstCollected}`;
+        document.getElementById('auditMonthCount').textContent = String(audit.month.orders);
+        document.getElementById('auditCancelledCount').textContent = `Cancelled: ${audit.month.cancelled}`;
+
+        const rateEl = document.getElementById('gstRateInput');
+        const gstinEl = document.getElementById('gstinInput');
+        if (document.activeElement !== rateEl) rateEl.value = String(audit.settings.gstRate);
+        if (document.activeElement !== gstinEl) gstinEl.value = audit.settings.gstin || '';
+
+        const tbody = document.getElementById('dailyTableBody');
+        tbody.innerHTML = audit.dailyBreakdown.length === 0
+          ? '<tr><td colspan="5" style="color:var(--muted);text-align:center;">No accepted sales recorded this month yet.</td></tr>'
+          : audit.dailyBreakdown.map((d) => `
+            <tr>
+              <td>${esc(d.date)}</td>
+              <td>${d.orders}</td>
+              <td>₹${d.netSales.toFixed(2)}</td>
+              <td>₹${d.gst.toFixed(2)}</td>
+              <td><strong>₹${d.gross.toFixed(2)}</strong></td>
+            </tr>
+          `).join('');
+
+        const logsEl = document.getElementById('auditLogList');
+        logsEl.innerHTML = audit.auditLogs.length === 0
+          ? '<div class="empty-state">No audit events recorded yet.</div>'
+          : audit.auditLogs.map((l) => `
+            <div class="audit-row">
+              <div>
+                <span class="tag tag-dine" style="margin-right:8px;">${esc(l.eventType)}</span>
+                <strong>${esc(l.targetId)}</strong> — ${esc(l.summary)}
+              </div>
+              <small style="color:var(--muted);white-space:nowrap;">${esc(l.actor)} • ${new Date(l.createdAt).toLocaleTimeString('en-IN')}</small>
+            </div>
+          `).join('');
+      }
+
+      document.getElementById('gstForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const gstRate = Number(document.getElementById('gstRateInput').value);
+        const gstin = document.getElementById('gstinInput').value.trim();
+        await sync.updateAdminSettings({ gstRate, gstin }, token);
+        document.getElementById('gstSavedMsg').textContent = `Saved (${gstRate}% GST)!`;
+        refresh();
+      });
+
+      document.getElementById('counterBillForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const [outlet, mode] = document.getElementById('cbOutlet').value.split('|');
+        const total = Number(document.getElementById('cbAmount').value);
+        const order = await sync.createCounterBill({
+          customerName: document.getElementById('cbName').value.trim(),
+          orderMode: mode,
+          slot: `${outlet} • Walk-In Counter`,
+          items: [{ name: document.getElementById('cbItems').value.trim(), qty: 1, price: total, meta: 'Counter' }],
+          subtotal: total,
+          discount: 0,
+          total
+        }, token);
+        e.target.reset();
+        await refresh();
+        openBillModal(order);
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        if (!latestAudit) return;
+        const header = 'Date,Orders,NetSales,GST,GrossReceived\n';
+        const rows = latestAudit.dailyBreakdown.map((d) => `${d.date},${d.orders},${d.netSales},${d.gst},${d.gross}`).join('\n');
+        const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `the-heian-cafe-sales-audit.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      let latestCustomers = [];
+
+      function renderClients() {
+        const q = (document.getElementById('clientSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = q
+          ? latestCustomers.filter((c) => c.phone.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
+          : latestCustomers;
+        const tbody = document.getElementById('clientsTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = filtered.length === 0
+          ? '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No matching clients found yet.</td></tr>'
+          : filtered.map((c) => `
+            <tr>
+              <td><strong>${esc(c.phone)}</strong></td>
+              <td>${esc(c.name)}</td>
+              <td>${c.totalOrders}</td>
+              <td>₹${Number(c.totalSpent || 0).toFixed(2)}</td>
+              <td>${esc(c.lastOutlet || '—')}</td>
+              <td>${new Date(c.updatedAt).toLocaleString('en-IN')}</td>
+            </tr>
+          `).join('');
+      }
+
+      const STOCK_CATALOG = [
+        { id: 'heian-signature-cup', name: 'Heian Signature Cold Coffee', cat: 'Signature Cups' },
+        { id: 'uji-strawberry-matcha', name: 'Uji Strawberry Matcha Cloud', cat: 'Uji Matcha' },
+        { id: 'yuzu-espresso-tonic', name: 'Yuzu & Valencia Espresso Tonic', cat: 'Espresso Twists' },
+        { id: 'kyoto-stoneware-latte', name: 'Kyoto Ceramic Latte & Matcha Duo', cat: 'Signature Coffee' },
+        { id: 'single-origin-pour', name: 'Heian Single-Origin Pour-Over & Mocha', cat: 'Signature Coffee' },
+        { id: 'shokupan-club-sando', name: 'Toasted Shokupan Club Sando & Dip', cat: 'Artisan Bakery' },
+        { id: 'matcha-glaze-scones', name: 'Kyoto Matcha Scones & Tartine Plate', cat: 'Artisan Bakery' },
+        { id: 'heian-roast-pouch', name: 'Heian House Roast Whole Beans (250g)', cat: 'Pantry & Goods' },
+        { id: 'heian-canvas-tote', name: 'Heian Botanical Cotton Tote & Mug Set', cat: 'Pantry & Goods' },
+        { id: 'heian-shelf-mug', name: 'Heian Hand-Glazed Blossom Ceramic Mug', cat: 'Shelf Merch' },
+        { id: 'heian-shelf-tote', name: 'Heian Organic Cotton Hanging Tote Bag', cat: 'Shelf Merch' },
+        { id: 'heian-shelf-roast-pack', name: 'Heian Pantry Roast Bag & Uji Matcha Tin', cat: 'Shelf Merch' }
+      ];
+
+      function renderStock(outOfStockIds) {
+        const listEl = document.getElementById('stockList');
+        if (!listEl) return;
+        listEl.innerHTML = STOCK_CATALOG.map((item) => {
+          const isOos = outOfStockIds.includes(item.id);
+          return `
+            <div class="audit-row">
+              <div>
+                <strong>${esc(item.name)}</strong>
+                <span style="color:var(--muted);margin-left:8px;">${esc(item.cat)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="tag ${isOos ? 'tag-timer' : 'tag-status'}">${isOos ? 'OUT OF STOCK' : 'IN STOCK'}</span>
+                <button type="button" class="btn ${isOos ? 'btn-accept' : 'btn-decline'}" data-stock-id="${esc(item.id)}" data-stock-next="${isOos ? '0' : '1'}">
+                  ${isOos ? 'Mark In Stock' : 'Mark Out of Stock'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-stock-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await sync.toggleStockStatus(btn.dataset.stockId, btn.dataset.stockNext === '1', token);
+            refresh();
+          });
+        });
+      }
+
+      document.getElementById('clientSearchInput')?.addEventListener('input', renderClients);
+
+      async function refresh() {
+        if (!token) { setLocked(true); return; }
+        try {
+          const [orders, reservations, audit, customers, outOfStockIds] = await Promise.all([
+            sync.listAdminOrders(token),
+            sync.listAdminReservations(token),
+            sync.getAdminAudit(token),
+            sync.listAdminCustomers(token),
+            sync.getStockStatus()
+          ]);
+          setLocked(false);
+          latestCustomers = customers || [];
+          renderOrders(orders);
+          renderReservations(reservations);
+          renderAudit(audit);
+          renderClients();
+          renderStock(outOfStockIds || []);
+        } catch (err) {
+          if (err && err.message === 'UNAUTHORIZED') {
+            token = '';
+            sessionStorage.removeItem(TOKEN_KEY);
+            setLocked(true);
+          }
+        }
+      }
+
+      sync.subscribe(refresh);
+      refresh();
+    })();
+  </script>
+</body>
+</html>
