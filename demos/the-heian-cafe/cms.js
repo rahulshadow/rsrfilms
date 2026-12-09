@@ -49,6 +49,7 @@
         { key: 'visit_address', label: 'Campus Addresses (HTML allowed)', type: 'textarea' },
         { key: 'visit_hours', label: 'Daily Hours', type: 'text' },
         { key: 'visit_phone', label: 'Barista Phone', type: 'text' },
+        { key: 'visit_owner', label: 'Cafe Owner', type: 'text' },
         { key: 'reserve_title', label: 'Reservation Heading', type: 'text' },
         { key: 'reserve_sub', label: 'Reservation Subtext', type: 'textarea' },
         { key: 'footer_title', label: 'Footer Title', type: 'text' },

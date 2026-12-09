@@ -277,6 +277,7 @@
     brewStepIdx: 0,
     brewTarget: 0.12,
     brewProgress: 0.12,
+    brewReplayUntil: 0,
     strawProgress: 0,
     lastFrameMs: 0,
     selectedBottleIdx: 0,
@@ -822,18 +823,20 @@
     ctx.clearRect(0, 0, width, height);
 
     const cx = width * 0.5;
-    const cy = height * 0.57;
+    const cy = height * 0.58;
+    const cupScale = Math.min(1, height / 245, width / 230);
     const fillRatio = clamp(0.06 + state.brewProgress * 0.88, 0.06, 0.94);
     const drink = BREW_DRINKS[state.brewMode] || BREW_DRINKS.hot;
     const isIced = drink.isIced;
 
     ctx.fillStyle = 'rgba(35, 28, 22, 0.1)';
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 78, 60, 10, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + 78 * cupScale, 60 * cupScale, 10 * cupScale, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
     ctx.translate(cx, cy);
+    ctx.scale(cupScale, cupScale);
 
     if (isIced) {
       // Clear Dome Cup: fills bottom-to-top with scroll; bamboo straw drops ONLY after drink is filled!
@@ -1559,7 +1562,10 @@
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.brewMode = btn.dataset.mode;
-      // Replay smooth straw insertion when switching between filled cold coffee drinks
+      // Replay slow bottom-to-top pour + straw drop on drink switch
+      state.brewProgress = 0.08;
+      state.brewTarget = 0.98;
+      state.brewReplayUntil = performance.now() + 2800;
       state.strawProgress = 0;
       document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
       updateBrewRitualUI();
@@ -1568,14 +1574,18 @@
   document.querySelectorAll('#brewSteps .brew-step').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetProgress = Number(btn.dataset.progress);
-      if (brewLab && Number.isFinite(targetProgress)) {
-        const span = Math.max(brewLab.offsetHeight - window.innerHeight, 1);
+      const fallbackProgress = clamp((Number(btn.dataset.step) || 0) * 0.31 + 0.08, 0, 1);
+      const desired = Number.isFinite(targetProgress) ? targetProgress : fallbackProgress;
+      const span = brewLab ? (brewLab.offsetHeight - window.innerHeight) : 0;
+      if (brewLab && span > 80) {
         window.scrollTo({
-          top: (brewLab.offsetTop - 80) + targetProgress * span,
+          top: (brewLab.offsetTop - 80) + desired * span,
           behavior: 'smooth'
         });
       } else {
-        state.brewTarget = clamp((Number(btn.dataset.step) || 0) * 0.31 + 0.08, 0, 1);
+        state.brewTarget = desired;
+        state.brewReplayUntil = performance.now() + 2600;
+        if (desired < 0.93) state.strawProgress = 0;
       }
     });
   });
@@ -1735,9 +1745,17 @@
     if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     if (headerEl) headerEl.classList.toggle('is-scrolled', state.scrollY > 24);
 
-    if (brewLab) {
-      const span = Math.max(brewLab.offsetHeight - window.innerHeight, 1);
-      state.brewTarget = clamp((state.scrollY - (brewLab.offsetTop - 80)) / span, 0, 1);
+    if (brewLab && performance.now() > state.brewReplayUntil) {
+      const span = brewLab.offsetHeight - window.innerHeight;
+      if (span > 80) {
+        state.brewTarget = clamp((state.scrollY - (brewLab.offsetTop - 80)) / span, 0, 1);
+      } else {
+        const rect = brewLab.getBoundingClientRect();
+        const startY = window.innerHeight * 0.86;
+        const endY = 92;
+        const sweep = Math.max(startY - endY, 180);
+        state.brewTarget = clamp((startY - rect.top) / sweep, 0.08, 1);
+      }
     }
   }
   window.addEventListener('scroll', updateScrollState, { passive: true });
@@ -2096,16 +2114,16 @@
   function tick(nowMs) {
     const dt = state.lastFrameMs ? clamp((nowMs - state.lastFrameMs) * 0.001, 0.001, 0.05) : 0.016;
     state.lastFrameMs = nowMs;
-    const alpha = 1 - Math.exp(-8.5 * dt);
+    const alpha = 1 - Math.exp(-2.1 * dt);
     if (Math.abs(state.brewTarget - state.brewProgress) > 0.0005) {
       state.brewProgress += (state.brewTarget - state.brewProgress) * alpha;
       updateBrewRitualUI();
     }
     const curDrink = BREW_DRINKS[state.brewMode] || BREW_DRINKS.hot;
     if (curDrink.isIced && state.brewProgress >= 0.93) {
-      state.strawProgress = clamp(state.strawProgress + dt * 1.9, 0, 1);
+      state.strawProgress = clamp(state.strawProgress + dt * 1.15, 0, 1);
     } else {
-      state.strawProgress = clamp(state.strawProgress - dt * 3.6, 0, 1);
+      state.strawProgress = clamp(state.strawProgress - dt * 2.4, 0, 1);
       if (state.brewProgress < 0.89) state.strawProgress = 0;
     }
     const t = nowMs * 0.001;
